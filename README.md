@@ -1,70 +1,175 @@
-# Getting Started with Create React App
+React-based frontend application for BadgeyLink social media platform.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+### Prerequisites
+- Node.js 16.x or higher
+- npm 7.x or higher (comes with Node.js)
 
-In the project directory, you can run:
+### Installation
 
-### `npm start`
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/badgeylink-frontend.git
+   cd badgeylink-frontend
+   ```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+2. **Navigate to frontend directory**
+   ```bash
+   cd frontend
+   ```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+3. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-### `npm test`
+4. **Start the development server**
+   ```bash
+   npm start
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+5. **Access the application**
+   - Open [http://localhost:3000](http://localhost:3000) in your browser
+   - The app will automatically reload if you change any source files
 
-### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Running on Network (Multi-Device Access)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+To access the app from multiple devices on your local network:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Start with network access**
+   ```bash
+   npm run start:network
+   ```
 
-### `npm run eject`
+2. **Find your IP address**
+   ```bash
+   # Mac/Linux
+   ipconfig getifaddr en0
+   
+   # Windows
+   ipconfig
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. **Access from other devices**
+   - Laptop: `http://localhost:3000`
+   - Phone: `http://YOUR_IP:3000`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   ### Available Scripts
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- `npm start` - Start development server (localhost only)
+- `npm run start:network` - Start with network access (for multi-device)
+- `npm run build` - Build for production
+- `npm test` - Run tests
+- `npm run eject` - Eject from Create React App (irreversible)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Project Structure
 
-## Learn More
+```
+frontend/
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/      # Reusable UI components
+│   │   ├── common/      # Common components (Button, Card, Modal)
+│   │   ├── layout/      # Layout components (Navbar)
+│   │   └── post/        # Post-related components
+│   ├── context/         # React Context (Auth, Theme, Notifications)
+│   ├── hooks/           # Custom React hooks
+│   ├── pages/           # Page components
+│   ├── services/        # API service layer
+│   ├── utils/           # Utility functions and constants
+│   ├── App.jsx          # Main app component
+│   └── index.js         # Entry point
+├── package.json
+└── tailwind.config.js
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Features
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- ✅ User Authentication & Selection
+- ✅ Create and View Badges (Posts)
+- ✅ Like and Rebadge (Retweet) functionality
+- ✅ User Profiles
+- ✅ Follow/Unfollow Users
+- ✅ Real-time Notifications
+- ✅ Dark Mode Support
+- ✅ Responsive Design (Mobile & Desktop)
+- ✅ Auto-refresh Feed (3 seconds)
 
-### Code Splitting
+### API Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The frontend automatically detects the API URL:
+- If accessed via `localhost` → uses `http://localhost:8080`
+- If accessed via network IP → uses `http://YOUR_IP:8080`
 
-### Analyzing the Bundle Size
+You can also set a custom API URL via environment variable:
+```bash
+REACT_APP_API_URL=http://your-api-url:8080 npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Technologies Used
 
-### Making a Progressive Web App
+- React 19.x
+- React Router DOM 7.x
+- Axios (HTTP client)
+- Tailwind CSS (Styling)
+- Lucide React (Icons)
+- Context API (State Management)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Key Components
 
-### Advanced Configuration
+- **AuthContext**: Manages user authentication state
+- **ThemeContext**: Handles dark/light mode
+- **NotificationContext**: Manages toast notifications
+- **PostService**: Handles all post-related API calls
+- **UserService**: Handles user-related API calls
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Building for Production
 
-### Deployment
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+This creates an optimized production build in the `build/` folder.
 
-### `npm run build` fails to minify
+### Environment Variables
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Create a `.env` file in the `frontend/` directory:
+
+```env
+REACT_APP_API_URL=http://localhost:8080
+```
+
+### Troubleshooting
+
+**Port 3000 already in use?**
+```bash
+# Use a different port
+PORT=3001 npm start
+```
+
+**Can't connect to backend?**
+- Make sure backend is running on port 8080
+- Check CORS configuration in backend
+- Verify API_BASE_URL in `src/utils/constants.js`
+
+**Network access not working?**
+- Ensure both devices are on same Wi-Fi network
+- Check firewall settings
+- Verify backend has `server.address=0.0.0.0` in `application.properties`
+
+## 📝 License
+
+This project is private and proprietary.
+
+## 👤 Author
+
+Priyanshu Chatterjee
+
+## 🙏 Acknowledgments
+
+- React Team
+- Tailwind CSS
+- Lucide Icons
+```
